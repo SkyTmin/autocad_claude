@@ -1,106 +1,305 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1471" viewBox="0 0 900 1471" role="img" aria-label="Меню команд Civil 3D">
-
-<defs>
- <linearGradient id="bg" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#251452"/><stop offset="1" stop-color="#130e31"/></linearGradient>
- <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#b681ff"/><stop offset="1" stop-color="#4b308e"/></linearGradient>
- <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ff8bd6"/><stop offset="1" stop-color="#e650a8"/></linearGradient>
- <pattern id="tiles" width="46" height="46" patternUnits="userSpaceOnUse">
-  <path d="M0 0h46v46" fill="none" stroke="#d4b2ff" stroke-opacity=".1" stroke-width="1.3"/>
-  <circle cx="23" cy="23" r="1.6" fill="#c6a8ff" fill-opacity=".14"/>
- </pattern>
-</defs>
-<style>text{font-family:'DejaVu Sans',Arial,sans-serif}.bold{font-weight:700}.code{font-family:'DejaVu Sans Mono',monospace;font-weight:700}</style>
-
-<rect x="0" y="0" width="900" height="1471" rx="38" fill="url(#bg)"/>
-<rect x="0" y="0" width="900" height="1471" rx="38" fill="url(#tiles)"/>
-<rect x="21" y="24" width="858" height="1427" rx="35" fill="#0e0b26"/>
-<rect x="21" y="17" width="858" height="1426" rx="35" fill="url(#rim)" stroke="#110d2f" stroke-width="5"/>
-<rect x="32" y="28" width="836" height="1404" rx="28" fill="#201440"/>
-<rect x="32" y="28" width="836" height="1404" rx="28" fill="url(#tiles)"/>
-<circle cx="47" cy="44" r="6" fill="#f4bc72" stroke="#50355d" stroke-width="2"/>
-<circle cx="47" cy="1416" r="6" fill="#f4bc72" stroke="#50355d" stroke-width="2"/>
-<circle cx="853" cy="44" r="6" fill="#f4bc72" stroke="#50355d" stroke-width="2"/>
-<circle cx="853" cy="1416" r="6" fill="#f4bc72" stroke="#50355d" stroke-width="2"/>
-<path d="M115 101 q2 16 18 18 q-16 2 -18 18 q-2 -16 -18 -18 q16 -2 18 -18z" fill="#ffe593"/>
-<path d="M164 137 q2 7 9 9 q-7 2 -9 9 q-2 -7 -9 -9 q7 -2 9 -9z" fill="#adf4ff"/>
-<path d="M788 100 q2 16 18 18 q-16 2 -18 18 q-2 -16 -18 -18 q16 -2 18 -18z" fill="#ffe593"/>
-<path d="M732 142 q2 7 9 9 q-7 2 -9 9 q-2 -7 -9 -9 q7 -2 9 -9z" fill="#ffb8ec"/>
-<rect x="278" y="42" width="344" height="47" rx="13" fill="#321341"/>
-<rect x="278" y="37" width="344" height="47" rx="13" fill="url(#pink)" stroke="#552053" stroke-width="3"/>
-<text x="450" y="68" font-size="22" fill="#441548" class="bold" text-anchor="middle">ГЕОДЕЗИЯ  /  CIVIL 3D</text>
-<text x="450" y="146" font-size="60" fill="#fff7ff" class="bold" text-anchor="middle" stroke="#100b31" stroke-width="7" stroke-linejoin="round" paint-order="stroke">МЕНЮ КОМАНД</text>
-<text x="450" y="188" font-size="27" fill="#e2cffb" class="" text-anchor="middle">Найди задачу → введи команду</text>
-<rect x="49" y="227" width="802" height="201" rx="21" fill="#100c2c"/>
-<rect x="49" y="221" width="802" height="201" rx="21" fill="#25255f" stroke="#74dcff" stroke-width="2"/>
-<rect x="56" y="228" width="788" height="47" rx="14" fill="#393a94"/>
-<rect x="66" y="237" width="37" height="29" rx="9" fill="#74dcff"/>
-<text x="84" y="258" font-size="17" fill="#241744" class="code" text-anchor="middle">01</text>
-<text x="118" y="260" font-size="28" fill="#fff" class="bold">Сваи</text>
-<rect x="57" y="282" width="786" height="58" rx="11" fill="#211a40"/>
-<rect x="67" y="290" width="244" height="42" rx="11" fill="#74dcff" stroke="#14102a" stroke-width="2"/>
-<text x="189" y="318" font-size="24" fill="#231539" class="code" text-anchor="middle">SV</text>
-<text x="328" y="319" font-size="25" fill="#c0efff" class="bold">Обработать сваю</text>
-<rect x="57" y="349" width="786" height="58" rx="11" fill="#2b2150"/>
-<rect x="67" y="357" width="244" height="42" rx="11" fill="#74dcff" stroke="#14102a" stroke-width="2"/>
-<text x="189" y="385" font-size="24" fill="#231539" class="code" text-anchor="middle">SVP</text>
-<text x="328" y="386" font-size="25" fill="#c0efff" class="bold">Найти сечение на отметке</text>
-<rect x="49" y="440" width="802" height="335" rx="21" fill="#100c2c"/>
-<rect x="49" y="434" width="802" height="335" rx="21" fill="#204b4e" stroke="#91f6a4" stroke-width="2"/>
-<rect x="56" y="441" width="788" height="47" rx="14" fill="#246e62"/>
-<rect x="66" y="450" width="37" height="29" rx="9" fill="#91f6a4"/>
-<text x="84" y="471" font-size="17" fill="#241744" class="code" text-anchor="middle">02</text>
-<text x="118" y="473" font-size="28" fill="#fff" class="bold">Отметки и картограмма</text>
-<rect x="57" y="495" width="786" height="58" rx="11" fill="#211a40"/>
-<rect x="67" y="503" width="244" height="42" rx="11" fill="#91f6a4" stroke="#14102a" stroke-width="2"/>
-<text x="189" y="531" font-size="24" fill="#231539" class="code" text-anchor="middle">VO</text>
-<text x="328" y="532" font-size="25" fill="#d1ffdf" class="bold">Подписать отклонение по высоте</text>
-<rect x="57" y="562" width="786" height="58" rx="11" fill="#2b2150"/>
-<rect x="67" y="570" width="244" height="42" rx="11" fill="#91f6a4" stroke="#14102a" stroke-width="2"/>
-<text x="189" y="598" font-size="24" fill="#231539" class="code" text-anchor="middle">OL</text>
-<text x="328" y="599" font-size="25" fill="#d1ffdf" class="bold">Подписать отклонение от линии</text>
-<rect x="57" y="629" width="786" height="58" rx="11" fill="#211a40"/>
-<rect x="67" y="637" width="244" height="42" rx="11" fill="#91f6a4" stroke="#14102a" stroke-width="2"/>
-<text x="189" y="665" font-size="24" fill="#231539" class="code" text-anchor="middle">KG</text>
-<text x="328" y="666" font-size="25" fill="#d1ffdf" class="bold">Сделать картограмму</text>
-<rect x="57" y="696" width="786" height="58" rx="11" fill="#2b2150"/>
-<rect x="67" y="704" width="244" height="42" rx="11" fill="#91f6a4" stroke="#14102a" stroke-width="2"/>
-<text x="189" y="732" font-size="24" fill="#231539" class="code" text-anchor="middle">KGM / KGT</text>
-<text x="328" y="733" font-size="25" fill="#d1ffdf" class="bold">Объёмы и ведомость</text>
-<rect x="49" y="787" width="802" height="268" rx="21" fill="#100c2c"/>
-<rect x="49" y="781" width="802" height="268" rx="21" fill="#492970" stroke="#dfa7ff" stroke-width="2"/>
-<rect x="56" y="788" width="788" height="47" rx="14" fill="#743f9f"/>
-<rect x="66" y="797" width="37" height="29" rx="9" fill="#dfa7ff"/>
-<text x="84" y="818" font-size="17" fill="#241744" class="code" text-anchor="middle">03</text>
-<text x="118" y="820" font-size="28" fill="#fff" class="bold">Выбор и оформление</text>
-<rect x="57" y="842" width="786" height="58" rx="11" fill="#211a40"/>
-<rect x="67" y="850" width="244" height="42" rx="11" fill="#dfa7ff" stroke="#14102a" stroke-width="2"/>
-<text x="189" y="878" font-size="24" fill="#231539" class="code" text-anchor="middle">VID</text>
-<text x="328" y="879" font-size="25" fill="#f3d8ff" class="bold">Выделить по размеру</text>
-<rect x="57" y="909" width="786" height="58" rx="11" fill="#2b2150"/>
-<rect x="67" y="917" width="244" height="42" rx="11" fill="#dfa7ff" stroke="#14102a" stroke-width="2"/>
-<text x="189" y="945" font-size="24" fill="#231539" class="code" text-anchor="middle">LWDEEP</text>
-<text x="328" y="946" font-size="25" fill="#f3d8ff" class="bold">Сменить цвет или вес линий</text>
-<rect x="57" y="976" width="786" height="58" rx="11" fill="#211a40"/>
-<rect x="67" y="984" width="244" height="42" rx="11" fill="#dfa7ff" stroke="#14102a" stroke-width="2"/>
-<text x="189" y="1012" font-size="24" fill="#231539" class="code" text-anchor="middle">RS</text>
-<text x="328" y="1013" font-size="25" fill="#f3d8ff" class="bold">Развернуть стрелку</text>
-<rect x="49" y="1067" width="802" height="201" rx="21" fill="#100c2c"/>
-<rect x="49" y="1061" width="802" height="201" rx="21" fill="#5e355a" stroke="#ffce78" stroke-width="2"/>
-<rect x="56" y="1068" width="788" height="47" rx="14" fill="#85476c"/>
-<rect x="66" y="1077" width="37" height="29" rx="9" fill="#ffce78"/>
-<text x="84" y="1098" font-size="17" fill="#241744" class="code" text-anchor="middle">04</text>
-<text x="118" y="1100" font-size="28" fill="#fff" class="bold">Тесты и обслуживание</text>
-<rect x="57" y="1122" width="786" height="58" rx="11" fill="#211a40"/>
-<rect x="67" y="1130" width="244" height="42" rx="11" fill="#ffce78" stroke="#14102a" stroke-width="2"/>
-<text x="189" y="1158" font-size="24" fill="#231539" class="code" text-anchor="middle">RZ / RANDZ</text>
-<text x="328" y="1159" font-size="25" fill="#ffdfb1" class="bold">Сделать тестовый разброс Z</text>
-<rect x="57" y="1189" width="786" height="58" rx="11" fill="#2b2150"/>
-<rect x="67" y="1197" width="244" height="42" rx="11" fill="#ffce78" stroke="#14102a" stroke-width="2"/>
-<text x="189" y="1225" font-size="24" fill="#231539" class="code" text-anchor="middle">GCU / GCV</text>
-<text x="328" y="1226" font-size="25" fill="#ffdfb1" class="bold">Обновление и диагностика</text>
-<rect x="49" y="1278" width="802" height="119" rx="20" fill="#100c29"/>
-<rect x="49" y="1274" width="802" height="119" rx="20" fill="#302154" stroke="#7358a1" stroke-width="2"/>
-<text x="70" y="1304" font-size="21" fill="#f1dbff" class="bold">APPLOAD → LWDEEP и RZ загружаются вручную</text>
-<text x="70" y="1338" font-size="21" fill="#e4d3ff" class="">LWDEEP: правка блока видна и вне выделения</text>
-<text x="70" y="1370" font-size="21" fill="#ffdfb1" class="">RZ: меняет Z точек. Только тестовая копия DWG</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="8369" viewBox="0 0 900 8369" role="img" aria-label="Шпаргалка команд Civil 3D">
+<g transform="translate(0,0)">
+<rect x="0" y="0" width="900" height="1123" rx="28" fill="#110c2c" stroke="none" stroke-width="2"/>
+<rect x="14" y="14" width="872" height="1095" rx="28" fill="#21143e" stroke="#9064d8" stroke-width="2"/>
+<rect x="26" y="26" width="848" height="1071" rx="22" fill="#281b4b" stroke="#48316f" stroke-width="2"/>
+<rect x="46" y="48" width="207" height="39" rx="10" fill="#ea7ac3" stroke="none" stroke-width="2"/>
+<text x="150" y="76" fill="#32143b" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="700" text-anchor="middle">CIVIL 3D  /  LISP</text>
+<rect x="752" y="48" width="101" height="39" rx="10" fill="#79dfff" stroke="none" stroke-width="2"/>
+<text x="802" y="76" fill="#241834" font-family="DejaVu Sans Mono,sans-serif" font-size="22" font-weight="700" text-anchor="middle">01/06</text>
+<text x="49" y="145" fill="#fff8ff" font-family="DejaVu Sans,sans-serif" font-size="48" font-weight="700">ШПАРГАЛКА ПО ЛИСПАМ</text>
+<text x="51" y="187" fill="#d9c9ed" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">01  ·  Оглавление: имя файла → задача</text>
+<rect x="46" y="218" width="808" height="66" rx="12" fill="#21173c" stroke="#513c75" stroke-width="2"/>
+<rect x="54" y="226" width="287" height="50" rx="9" fill="#79dfff" stroke="none" stroke-width="2"/>
+<text x="71" y="260" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">sv.lsp</text>
+<text x="360" y="260" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Сваи</text>
+<rect x="46" y="292" width="808" height="66" rx="12" fill="#21173c" stroke="#513c75" stroke-width="2"/>
+<rect x="54" y="300" width="287" height="50" rx="9" fill="#79dfff" stroke="none" stroke-width="2"/>
+<text x="71" y="334" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">vo.lsp</text>
+<text x="360" y="334" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Отклонения по высоте</text>
+<rect x="46" y="366" width="808" height="66" rx="12" fill="#21173c" stroke="#513c75" stroke-width="2"/>
+<rect x="54" y="374" width="287" height="50" rx="9" fill="#79dfff" stroke="none" stroke-width="2"/>
+<text x="71" y="408" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">ol.lsp</text>
+<text x="360" y="408" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Отклонения от линии</text>
+<rect x="46" y="440" width="808" height="66" rx="12" fill="#21173c" stroke="#513c75" stroke-width="2"/>
+<rect x="54" y="448" width="287" height="50" rx="9" fill="#a4f5a8" stroke="none" stroke-width="2"/>
+<text x="71" y="482" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">rs.lsp</text>
+<text x="360" y="482" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Исправление готовых стрелок</text>
+<rect x="46" y="514" width="808" height="66" rx="12" fill="#21173c" stroke="#513c75" stroke-width="2"/>
+<rect x="54" y="522" width="287" height="50" rx="9" fill="#a4f5a8" stroke="none" stroke-width="2"/>
+<text x="71" y="556" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">kg.lsp</text>
+<text x="360" y="556" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Картограмма земляных масс</text>
+<rect x="46" y="588" width="808" height="66" rx="12" fill="#21173c" stroke="#513c75" stroke-width="2"/>
+<rect x="54" y="596" width="287" height="50" rx="9" fill="#a4f5a8" stroke="none" stroke-width="2"/>
+<text x="71" y="630" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">vid.lsp</text>
+<text x="360" y="630" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Выделение рамкой по размеру</text>
+<rect x="46" y="662" width="808" height="66" rx="12" fill="#21173c" stroke="#513c75" stroke-width="2"/>
+<rect x="54" y="670" width="287" height="50" rx="9" fill="#dfa9ff" stroke="none" stroke-width="2"/>
+<text x="71" y="704" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">lwdeep.lsp</text>
+<text x="360" y="704" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Цвет и вес линий</text>
+<rect x="46" y="736" width="808" height="66" rx="12" fill="#21173c" stroke="#513c75" stroke-width="2"/>
+<rect x="54" y="744" width="287" height="50" rx="9" fill="#dfa9ff" stroke="none" stroke-width="2"/>
+<text x="71" y="778" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">randz.lsp</text>
+<text x="360" y="778" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Случайная Z для тестов</text>
+<rect x="46" y="810" width="808" height="66" rx="12" fill="#21173c" stroke="#513c75" stroke-width="2"/>
+<rect x="54" y="818" width="287" height="50" rx="9" fill="#dfa9ff" stroke="none" stroke-width="2"/>
+<text x="71" y="852" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">SRED.lsp</text>
+<text x="360" y="852" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Средние отметки</text>
+<text x="360" y="870" fill="#ffcf7c" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400">из истории, не в репозитории</text>
+<rect x="46" y="884" width="808" height="66" rx="12" fill="#21173c" stroke="#513c75" stroke-width="2"/>
+<rect x="54" y="892" width="287" height="50" rx="9" fill="#ffd082" stroke="none" stroke-width="2"/>
+<text x="71" y="926" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">gc-update.lsp</text>
+<text x="360" y="926" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Обновление GeoClaude</text>
+<rect x="46" y="958" width="808" height="66" rx="12" fill="#21173c" stroke="#513c75" stroke-width="2"/>
+<rect x="54" y="966" width="287" height="50" rx="9" fill="#ffd082" stroke="none" stroke-width="2"/>
+<text x="71" y="1000" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">acaddoc.lsp</text>
+<text x="360" y="1000" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Автозагрузка GeoClaude</text>
+<text x="50" y="1059" fill="#f6d8f1" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="700">Если команды нет: APPLOAD → файл → команда</text>
+<text x="50" y="1092" fill="#cabbec" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400">LWDEEP, RZ и SRED загружай вручную</text>
+</g>
+<g transform="translate(0,1123)">
+<rect x="0" y="0" width="900" height="1421" rx="28" fill="#110c2c" stroke="none" stroke-width="2"/>
+<rect x="14" y="14" width="872" height="1393" rx="28" fill="#21143e" stroke="#9064d8" stroke-width="2"/>
+<rect x="26" y="26" width="848" height="1369" rx="22" fill="#281b4b" stroke="#48316f" stroke-width="2"/>
+<rect x="46" y="48" width="207" height="39" rx="10" fill="#ea7ac3" stroke="none" stroke-width="2"/>
+<text x="150" y="76" fill="#32143b" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="700" text-anchor="middle">CIVIL 3D  /  LISP</text>
+<rect x="752" y="48" width="101" height="39" rx="10" fill="#a4f5a8" stroke="none" stroke-width="2"/>
+<text x="802" y="76" fill="#241834" font-family="DejaVu Sans Mono,sans-serif" font-size="22" font-weight="700" text-anchor="middle">02/06</text>
+<text x="49" y="145" fill="#fff8ff" font-family="DejaVu Sans,sans-serif" font-size="48" font-weight="700">СВАИ</text>
+<text x="51" y="187" fill="#d9c9ed" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Вертикальные и наклонные</text>
+<rect x="45" y="218" width="809" height="76" rx="15" fill="#43316d" stroke="#a4f5a8" stroke-width="2"/>
+<text x="62" y="252" fill="#a4f5a8" font-family="DejaVu Sans Mono,sans-serif" font-size="28" font-weight="700">sv.lsp</text>
+<text x="62" y="280" fill="#f2e8ff" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400">Сваи</text>
+<rect x="45" y="307" width="809" height="274" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="320" width="135" height="40" rx="9" fill="#a4f5a8" stroke="none" stroke-width="2"/>
+<text x="74" y="349" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">SV → 3</text>
+<text x="64" y="391" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Вертикальная свая: круги и срез</text>
+<text x="64" y="425" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Точки снизу и сверху → введи Z среза → при</text>
+<text x="64" y="459" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">необходимости выбери проект. Получишь два</text>
+<text x="64" y="493" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">фактических круга, круг на срезе, смещение</text>
+<text x="64" y="527" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">низа к верху и, если задан проект, отклонение</text>
+<text x="64" y="561" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">среза от проекта.</text>
+<rect x="45" y="590" width="809" height="274" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="603" width="135" height="40" rx="9" fill="#a4f5a8" stroke="none" stroke-width="2"/>
+<text x="74" y="632" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">SV → 4</text>
+<text x="64" y="674" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Наклонная свая: два эллипса и срез</text>
+<text x="64" y="708" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Точки на двух высотах → введи Z среза → при</text>
+<text x="64" y="742" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">необходимости выбери проект. Получишь два</text>
+<text x="64" y="776" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">эллипса, эллипс среза по линии их центров и</text>
+<text x="64" y="810" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">отклонения. Подбор рассчитан на наклон 4,5 по</text>
+<text x="64" y="844" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">высоте к 1 в плане.</text>
+<rect x="45" y="873" width="809" height="240" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="886" width="135" height="40" rx="9" fill="#a4f5a8" stroke="none" stroke-width="2"/>
+<text x="74" y="915" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">SV → 5</text>
+<text x="64" y="957" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Наклонная свая: только эллипсы</text>
+<text x="64" y="991" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Выдели от 3 разных точек на каждой нужной</text>
+<text x="64" y="1025" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">высоте, можно сразу несколько уровней.</text>
+<text x="64" y="1059" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Получишь по эллипсу на уровень, цвет берётся</text>
+<text x="64" y="1093" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">из точек. Без среза, проекта и стрелок.</text>
+<rect x="45" y="1122" width="809" height="240" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="1135" width="98" height="40" rx="9" fill="#a4f5a8" stroke="none" stroke-width="2"/>
+<text x="74" y="1164" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">SVP</text>
+<text x="64" y="1206" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Только круг на заданной Z</text>
+<text x="64" y="1240" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Выбери съёмочные точки двух сечений, введи</text>
+<text x="64" y="1274" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">нужную Z. Построит круг на этой высоте и, если</text>
+<text x="64" y="1308" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">выбран проект, подпишет отклонение X/Y. Не</text>
+<text x="64" y="1342" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">путать с эллиптическим срезом в режиме 4.</text>
+</g>
+<g transform="translate(0,2544)">
+<rect x="0" y="0" width="900" height="1589" rx="28" fill="#110c2c" stroke="none" stroke-width="2"/>
+<rect x="14" y="14" width="872" height="1561" rx="28" fill="#21143e" stroke="#9064d8" stroke-width="2"/>
+<rect x="26" y="26" width="848" height="1537" rx="22" fill="#281b4b" stroke="#48316f" stroke-width="2"/>
+<rect x="46" y="48" width="207" height="39" rx="10" fill="#ea7ac3" stroke="none" stroke-width="2"/>
+<text x="150" y="76" fill="#32143b" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="700" text-anchor="middle">CIVIL 3D  /  LISP</text>
+<rect x="752" y="48" width="101" height="39" rx="10" fill="#dfa9ff" stroke="none" stroke-width="2"/>
+<text x="802" y="76" fill="#241834" font-family="DejaVu Sans Mono,sans-serif" font-size="22" font-weight="700" text-anchor="middle">03/06</text>
+<text x="49" y="145" fill="#fff8ff" font-family="DejaVu Sans,sans-serif" font-size="48" font-weight="700">ОТКЛОНЕНИЯ</text>
+<text x="51" y="187" fill="#d9c9ed" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Высота, проектная линия и готовые стрелки</text>
+<rect x="45" y="218" width="809" height="76" rx="15" fill="#43316d" stroke="#dfa9ff" stroke-width="2"/>
+<text x="62" y="252" fill="#dfa9ff" font-family="DejaVu Sans Mono,sans-serif" font-size="28" font-weight="700">vo.lsp</text>
+<text x="62" y="280" fill="#f2e8ff" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400">Отклонения по высоте</text>
+<rect x="45" y="307" width="809" height="240" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="320" width="98" height="40" rx="9" fill="#dfa9ff" stroke="none" stroke-width="2"/>
+<text x="74" y="349" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">VO</text>
+<text x="64" y="391" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Подписать, выше или ниже проекта</text>
+<text x="64" y="425" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Задай проектную Z, выбери фактическую точку и</text>
+<text x="64" y="459" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">укажи место подписи. Например, проект 3.700,</text>
+<text x="64" y="493" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">факт 3.696 → подпись −4 мм. Саму точку не</text>
+<text x="64" y="527" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">двигает.</text>
+<rect x="45" y="556" width="809" height="206" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="569" width="203" height="40" rx="9" fill="#dfa9ff" stroke="none" stroke-width="2"/>
+<text x="74" y="598" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">VO → Найти</text>
+<text x="64" y="640" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Выделить точки выше или ниже Z</text>
+<text x="64" y="674" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Введи порог, выбери «Выше» или «Ниже», задай</text>
+<text x="64" y="708" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">область или весь DWG. Получишь выделение</text>
+<text x="64" y="742" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">точек, без подписей и без правки Z.</text>
+<rect x="45" y="783" width="809" height="76" rx="15" fill="#43316d" stroke="#dfa9ff" stroke-width="2"/>
+<text x="62" y="817" fill="#dfa9ff" font-family="DejaVu Sans Mono,sans-serif" font-size="28" font-weight="700">ol.lsp</text>
+<text x="62" y="845" fill="#f2e8ff" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400">Отклонения от линии</text>
+<rect x="45" y="872" width="809" height="274" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="885" width="98" height="40" rx="9" fill="#dfa9ff" stroke="none" stroke-width="2"/>
+<text x="74" y="914" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">OL</text>
+<text x="64" y="956" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Подписать, куда ушла грань или ось</text>
+<text x="64" y="990" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Укажи две точки проектной прямой и выбери</text>
+<text x="64" y="1024" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">фактические точки. Стрелка показывает сторону</text>
+<text x="64" y="1058" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">отклонения, цифра рядом — расстояние по</text>
+<text x="64" y="1092" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">перпендикуляру в мм. Есть выбор по одной, с</text>
+<text x="64" y="1126" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">ручным размещением или пачкой.</text>
+<rect x="45" y="1167" width="809" height="76" rx="15" fill="#43316d" stroke="#dfa9ff" stroke-width="2"/>
+<text x="62" y="1201" fill="#dfa9ff" font-family="DejaVu Sans Mono,sans-serif" font-size="28" font-weight="700">rs.lsp</text>
+<text x="62" y="1229" fill="#f2e8ff" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400">Исправление готовых стрелок</text>
+<rect x="45" y="1256" width="809" height="274" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="1269" width="98" height="40" rx="9" fill="#dfa9ff" stroke="none" stroke-width="2"/>
+<text x="74" y="1298" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">RS</text>
+<text x="64" y="1340" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Стрелка на старой схеме смотрит не туда</text>
+<text x="64" y="1374" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Щёлкни стрелку или выбери пачку рамкой. Острие</text>
+<text x="64" y="1408" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">переедет на другой конец; положение стрелки,</text>
+<text x="64" y="1442" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">цифра и её текст не изменятся. Было → 12, стало</text>
+<text x="64" y="1476" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">← 12. Повторный запуск вернёт направление</text>
+<text x="64" y="1510" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">обратно.</text>
+</g>
+<g transform="translate(0,4133)">
+<rect x="0" y="0" width="900" height="1115" rx="28" fill="#110c2c" stroke="none" stroke-width="2"/>
+<rect x="14" y="14" width="872" height="1087" rx="28" fill="#21143e" stroke="#9064d8" stroke-width="2"/>
+<rect x="26" y="26" width="848" height="1063" rx="22" fill="#281b4b" stroke="#48316f" stroke-width="2"/>
+<rect x="46" y="48" width="207" height="39" rx="10" fill="#ea7ac3" stroke="none" stroke-width="2"/>
+<text x="150" y="76" fill="#32143b" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="700" text-anchor="middle">CIVIL 3D  /  LISP</text>
+<rect x="752" y="48" width="101" height="39" rx="10" fill="#ffd082" stroke="none" stroke-width="2"/>
+<text x="802" y="76" fill="#241834" font-family="DejaVu Sans Mono,sans-serif" font-size="22" font-weight="700" text-anchor="middle">04/06</text>
+<text x="49" y="145" fill="#fff8ff" font-family="DejaVu Sans,sans-serif" font-size="48" font-weight="700">КАРТОГРАММА</text>
+<text x="51" y="187" fill="#d9c9ed" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Сетка, отметки, выемка и насыпь</text>
+<rect x="45" y="218" width="809" height="76" rx="15" fill="#43316d" stroke="#ffd082" stroke-width="2"/>
+<text x="62" y="252" fill="#ffd082" font-family="DejaVu Sans Mono,sans-serif" font-size="28" font-weight="700">kg.lsp</text>
+<text x="62" y="280" fill="#f2e8ff" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400">Картограмма земляных масс</text>
+<rect x="45" y="307" width="809" height="206" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="320" width="98" height="40" rx="9" fill="#ffd082" stroke="none" stroke-width="2"/>
+<text x="74" y="349" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">KG</text>
+<text x="64" y="391" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Начать картограмму</text>
+<text x="64" y="425" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Выбери существующую и проектную поверхности,</text>
+<text x="64" y="459" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">задай границы и шаг сетки. В меню построй сетку</text>
+<text x="64" y="493" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">и подпиши отметки в узлах.</text>
+<rect x="45" y="522" width="809" height="172" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="535" width="98" height="40" rx="9" fill="#ffd082" stroke="none" stroke-width="2"/>
+<text x="74" y="564" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">KGM</text>
+<text x="64" y="606" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Посчитать выемку и насыпь</text>
+<text x="64" y="640" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">На готовой сетке считает объёмы, показывает их</text>
+<text x="64" y="674" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">на схеме и оформляет зоны выемки и насыпи.</text>
+<rect x="45" y="703" width="809" height="138" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="716" width="98" height="40" rx="9" fill="#ffd082" stroke="none" stroke-width="2"/>
+<text x="74" y="745" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">KGT</text>
+<text x="64" y="787" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Сделать ведомость объёмов</text>
+<text x="64" y="821" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Строит ведомость по картограмме.</text>
+<rect x="45" y="850" width="809" height="206" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="863" width="186" height="40" rx="9" fill="#ffd082" stroke="none" stroke-width="2"/>
+<text x="74" y="892" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">KGO / KGA</text>
+<text x="64" y="934" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Обновить или добавить отметки</text>
+<text x="64" y="968" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">KGO перечитывает выбранные отметки по текущим</text>
+<text x="64" y="1002" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">поверхностям, KGA добавляет отметки в</text>
+<text x="64" y="1036" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">указанных местах.</text>
+</g>
+<g transform="translate(0,5248)">
+<rect x="0" y="0" width="900" height="2052" rx="28" fill="#110c2c" stroke="none" stroke-width="2"/>
+<rect x="14" y="14" width="872" height="2024" rx="28" fill="#21143e" stroke="#9064d8" stroke-width="2"/>
+<rect x="26" y="26" width="848" height="2000" rx="22" fill="#281b4b" stroke="#48316f" stroke-width="2"/>
+<rect x="46" y="48" width="207" height="39" rx="10" fill="#ea7ac3" stroke="none" stroke-width="2"/>
+<text x="150" y="76" fill="#32143b" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="700" text-anchor="middle">CIVIL 3D  /  LISP</text>
+<rect x="752" y="48" width="101" height="39" rx="10" fill="#79dfff" stroke="none" stroke-width="2"/>
+<text x="802" y="76" fill="#241834" font-family="DejaVu Sans Mono,sans-serif" font-size="22" font-weight="700" text-anchor="middle">05/06</text>
+<text x="49" y="145" fill="#fff8ff" font-family="DejaVu Sans,sans-serif" font-size="48" font-weight="700">ЧЕРТЁЖ И ТЕСТЫ</text>
+<text x="51" y="187" fill="#d9c9ed" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Выбор, оформление и контрольные отметки</text>
+<rect x="45" y="218" width="809" height="76" rx="15" fill="#43316d" stroke="#79dfff" stroke-width="2"/>
+<text x="62" y="252" fill="#79dfff" font-family="DejaVu Sans Mono,sans-serif" font-size="28" font-weight="700">vid.lsp</text>
+<text x="62" y="280" fill="#f2e8ff" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400">Выделение рамкой по размеру</text>
+<rect x="45" y="307" width="809" height="240" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="320" width="98" height="40" rx="9" fill="#79dfff" stroke="none" stroke-width="2"/>
+<text x="74" y="349" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">VID</text>
+<text x="64" y="391" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Рамка заданной ширины и длины</text>
+<text x="64" y="425" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Задай X и Y, щёлкни верхний левый угол. Синяя</text>
+<text x="64" y="459" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">рамка берёт только то, что попало целиком,</text>
+<text x="64" y="493" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">зелёная — всё, чего коснулась. Объекты не</text>
+<text x="64" y="527" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">меняет.</text>
+<rect x="45" y="568" width="809" height="76" rx="15" fill="#43316d" stroke="#79dfff" stroke-width="2"/>
+<text x="62" y="602" fill="#79dfff" font-family="DejaVu Sans Mono,sans-serif" font-size="28" font-weight="700">lwdeep.lsp</text>
+<text x="62" y="630" fill="#f2e8ff" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400">Цвет и вес линий</text>
+<rect x="45" y="657" width="809" height="240" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="670" width="135" height="40" rx="9" fill="#79dfff" stroke="none" stroke-width="2"/>
+<text x="74" y="699" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">LWDEEP</text>
+<text x="64" y="741" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Перекрасить объекты или поменять вес линий</text>
+<text x="64" y="775" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Выдели объекты. Режим 1 — цвет, 2 — вес, 3 — оба.</text>
+<text x="64" y="809" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Обрабатывает и вложенные блоки. Правку общего</text>
+<text x="64" y="843" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">определения увидишь и в других вставках того</text>
+<text x="64" y="877" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">же блока, даже вне выделения.</text>
+<rect x="45" y="918" width="809" height="76" rx="15" fill="#43316d" stroke="#79dfff" stroke-width="2"/>
+<text x="62" y="952" fill="#79dfff" font-family="DejaVu Sans Mono,sans-serif" font-size="28" font-weight="700">randz.lsp</text>
+<text x="62" y="980" fill="#f2e8ff" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400">Случайная Z для тестов</text>
+<rect x="45" y="1007" width="809" height="274" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="1020" width="203" height="40" rx="9" fill="#79dfff" stroke="none" stroke-width="2"/>
+<text x="74" y="1049" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">RZ / RANDZ</text>
+<text x="64" y="1091" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Подготовить тестовые отметки</text>
+<text x="64" y="1125" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Выдели POINT или COGO, укажи диапазон Z,</text>
+<text x="64" y="1159" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">проектную отметку и текст. Меняет Z самих</text>
+<text x="64" y="1193" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">точек с шагом 1 мм, X/Y сохраняет и ставит</text>
+<text x="64" y="1227" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">рядом отклонение от проекта. Только тестовая</text>
+<text x="64" y="1261" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">копия DWG.</text>
+<rect x="45" y="1302" width="809" height="76" rx="15" fill="#43316d" stroke="#79dfff" stroke-width="2"/>
+<text x="62" y="1336" fill="#79dfff" font-family="DejaVu Sans Mono,sans-serif" font-size="28" font-weight="700">SRED.lsp</text>
+<text x="62" y="1364" fill="#f2e8ff" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400">Средние отметки</text>
+<rect x="45" y="1391" width="809" height="240" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="1404" width="101" height="40" rx="9" fill="#79dfff" stroke="none" stroke-width="2"/>
+<text x="74" y="1433" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">SRED</text>
+<text x="64" y="1475" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Подписать средние отметки на сваях</text>
+<text x="64" y="1509" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Выдели исходные POINT вместе с окружностями</text>
+<text x="64" y="1543" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">свай. Получишь крупные подписи средних Z по</text>
+<text x="64" y="1577" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">группам, без новых точек и без изменения</text>
+<text x="64" y="1611" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">съёмки.</text>
+<rect x="45" y="1640" width="809" height="172" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="1653" width="118" height="40" rx="9" fill="#79dfff" stroke="none" stroke-width="2"/>
+<text x="74" y="1682" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">SRED1</text>
+<text x="64" y="1724" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Посчитать одну группу вручную</text>
+<text x="64" y="1758" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Выдели от двух точек одной группы. Получишь</text>
+<text x="64" y="1792" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">одну подпись средней отметки.</text>
+<rect x="45" y="1821" width="809" height="172" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="1834" width="152" height="40" rx="9" fill="#79dfff" stroke="none" stroke-width="2"/>
+<text x="74" y="1863" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">SREDSET</text>
+<text x="64" y="1905" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Настроить группировку и размер подписи</text>
+<text x="64" y="1939" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Задай радиус группировки, допустимый разброс Z</text>
+<text x="64" y="1973" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">и высоту текста.</text>
+</g>
+<g transform="translate(0,7300)">
+<rect x="0" y="0" width="900" height="1069" rx="28" fill="#110c2c" stroke="none" stroke-width="2"/>
+<rect x="14" y="14" width="872" height="1041" rx="28" fill="#21143e" stroke="#9064d8" stroke-width="2"/>
+<rect x="26" y="26" width="848" height="1017" rx="22" fill="#281b4b" stroke="#48316f" stroke-width="2"/>
+<rect x="46" y="48" width="207" height="39" rx="10" fill="#ea7ac3" stroke="none" stroke-width="2"/>
+<text x="150" y="76" fill="#32143b" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="700" text-anchor="middle">CIVIL 3D  /  LISP</text>
+<rect x="752" y="48" width="101" height="39" rx="10" fill="#a4f5a8" stroke="none" stroke-width="2"/>
+<text x="802" y="76" fill="#241834" font-family="DejaVu Sans Mono,sans-serif" font-size="22" font-weight="700" text-anchor="middle">06/06</text>
+<text x="49" y="145" fill="#fff8ff" font-family="DejaVu Sans,sans-serif" font-size="48" font-weight="700">ОБСЛУЖИВАНИЕ</text>
+<text x="51" y="187" fill="#d9c9ed" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Установка, обновление и автозагрузка</text>
+<rect x="45" y="218" width="809" height="76" rx="15" fill="#43316d" stroke="#a4f5a8" stroke-width="2"/>
+<text x="62" y="252" fill="#a4f5a8" font-family="DejaVu Sans Mono,sans-serif" font-size="28" font-weight="700">gc-update.lsp</text>
+<text x="62" y="280" fill="#f2e8ff" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400">Обновление GeoClaude</text>
+<rect x="45" y="307" width="809" height="206" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="320" width="186" height="40" rx="9" fill="#a4f5a8" stroke="none" stroke-width="2"/>
+<text x="74" y="349" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">GCU / GCV</text>
+<text x="64" y="391" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Обновить или проверить установку</text>
+<text x="64" y="425" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">GCU скачивает и перезагружает команды из</text>
+<text x="64" y="459" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">списка обновления. GCV показывает состояние</text>
+<text x="64" y="493" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">файлов и модуля .NET.</text>
+<rect x="45" y="522" width="809" height="206" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="535" width="271" height="40" rx="9" fill="#a4f5a8" stroke="none" stroke-width="2"/>
+<text x="74" y="564" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">GCDIR / GCLOAD</text>
+<text x="64" y="606" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Указать папку или загрузить команды вручную</text>
+<text x="64" y="640" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">GCDIR запоминает папку по выбранному в ней</text>
+<text x="64" y="674" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">.lsp, GCLOAD загружает команды из настроенной</text>
+<text x="64" y="708" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">папки.</text>
+<rect x="45" y="749" width="809" height="76" rx="15" fill="#43316d" stroke="#a4f5a8" stroke-width="2"/>
+<text x="62" y="783" fill="#a4f5a8" font-family="DejaVu Sans Mono,sans-serif" font-size="28" font-weight="700">acaddoc.lsp</text>
+<text x="62" y="811" fill="#f2e8ff" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400">Автозагрузка GeoClaude</text>
+<rect x="45" y="838" width="809" height="172" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="851" width="237" height="40" rx="9" fill="#a4f5a8" stroke="none" stroke-width="2"/>
+<text x="74" y="880" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">Автозагрузка</text>
+<text x="64" y="922" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">При открытии DWG</text>
+<text x="64" y="956" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Служебный файл установки. Загружает команды</text>
+<text x="64" y="990" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">автоматически, вручную ничего вводить не надо.</text>
+</g>
 </svg>

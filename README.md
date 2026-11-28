@@ -18,6 +18,7 @@
 
 ## Если ты человек
 
+- [Шпаргалка по файлам и командам Civil 3D](./src/lisp/README.md)
 - [`docs/vision.md`](./docs/vision.md) — цель и метрики
 - [`docs/workflow.md`](./docs/workflow.md) — как работаем с AI
 - [`status/ROADMAP.md`](./status/ROADMAP.md) — текущий план
