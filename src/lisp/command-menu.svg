@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1471" viewBox="0 0 900 1471" role="img" aria-label="Меню команд Civil 3D">
+
+<defs>
+ <linearGradient id="bg" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#251452"/><stop offset="1" stop-color="#130e31"/></linearGradient>
+ <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#b681ff"/><stop offset="1" stop-color="#4b308e"/></linearGradient>
+ <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ff8bd6"/><stop offset="1" stop-color="#e650a8"/></linearGradient>
+ <pattern id="tiles" width="46" height="46" patternUnits="userSpaceOnUse">
+  <path d="M0 0h46v46" fill="none" stroke="#d4b2ff" stroke-opacity=".1" stroke-width="1.3"/>
+  <circle cx="23" cy="23" r="1.6" fill="#c6a8ff" fill-opacity=".14"/>
+ </pattern>
+</defs>
+<style>text{font-family:'DejaVu Sans',Arial,sans-serif}.bold{font-weight:700}.code{font-family:'DejaVu Sans Mono',monospace;font-weight:700}</style>
+
+<rect x="0" y="0" width="900" height="1471" rx="38" fill="url(#bg)"/>
+<rect x="0" y="0" width="900" height="1471" rx="38" fill="url(#tiles)"/>
+<rect x="21" y="24" width="858" height="1427" rx="35" fill="#0e0b26"/>
+<rect x="21" y="17" width="858" height="1426" rx="35" fill="url(#rim)" stroke="#110d2f" stroke-width="5"/>
+<rect x="32" y="28" width="836" height="1404" rx="28" fill="#201440"/>
+<rect x="32" y="28" width="836" height="1404" rx="28" fill="url(#tiles)"/>
+<circle cx="47" cy="44" r="6" fill="#f4bc72" stroke="#50355d" stroke-width="2"/>
+<circle cx="47" cy="1416" r="6" fill="#f4bc72" stroke="#50355d" stroke-width="2"/>
+<circle cx="853" cy="44" r="6" fill="#f4bc72" stroke="#50355d" stroke-width="2"/>
+<circle cx="853" cy="1416" r="6" fill="#f4bc72" stroke="#50355d" stroke-width="2"/>
+<path d="M115 101 q2 16 18 18 q-16 2 -18 18 q-2 -16 -18 -18 q16 -2 18 -18z" fill="#ffe593"/>
+<path d="M164 137 q2 7 9 9 q-7 2 -9 9 q-2 -7 -9 -9 q7 -2 9 -9z" fill="#adf4ff"/>
+<path d="M788 100 q2 16 18 18 q-16 2 -18 18 q-2 -16 -18 -18 q16 -2 18 -18z" fill="#ffe593"/>
+<path d="M732 142 q2 7 9 9 q-7 2 -9 9 q-2 -7 -9 -9 q7 -2 9 -9z" fill="#ffb8ec"/>
+<rect x="278" y="42" width="344" height="47" rx="13" fill="#321341"/>
+<rect x="278" y="37" width="344" height="47" rx="13" fill="url(#pink)" stroke="#552053" stroke-width="3"/>
+<text x="450" y="68" font-size="22" fill="#441548" class="bold" text-anchor="middle">ГЕОДЕЗИЯ  /  CIVIL 3D</text>
+<text x="450" y="146" font-size="60" fill="#fff7ff" class="bold" text-anchor="middle" stroke="#100b31" stroke-width="7" stroke-linejoin="round" paint-order="stroke">МЕНЮ КОМАНД</text>
+<text x="450" y="188" font-size="27" fill="#e2cffb" class="" text-anchor="middle">Найди задачу → введи команду</text>
+<rect x="49" y="227" width="802" height="201" rx="21" fill="#100c2c"/>
+<rect x="49" y="221" width="802" height="201" rx="21" fill="#25255f" stroke="#74dcff" stroke-width="2"/>
+<rect x="56" y="228" width="788" height="47" rx="14" fill="#393a94"/>
+<rect x="66" y="237" width="37" height="29" rx="9" fill="#74dcff"/>
+<text x="84" y="258" font-size="17" fill="#241744" class="code" text-anchor="middle">01</text>
+<text x="118" y="260" font-size="28" fill="#fff" class="bold">Сваи</text>
+<rect x="57" y="282" width="786" height="58" rx="11" fill="#211a40"/>
+<rect x="67" y="290" width="244" height="42" rx="11" fill="#74dcff" stroke="#14102a" stroke-width="2"/>
+<text x="189" y="318" font-size="24" fill="#231539" class="code" text-anchor="middle">SV</text>
+<text x="328" y="319" font-size="25" fill="#c0efff" class="bold">Обработать сваю</text>
+<rect x="57" y="349" width="786" height="58" rx="11" fill="#2b2150"/>
+<rect x="67" y="357" width="244" height="42" rx="11" fill="#74dcff" stroke="#14102a" stroke-width="2"/>
+<text x="189" y="385" font-size="24" fill="#231539" class="code" text-anchor="middle">SVP</text>
+<text x="328" y="386" font-size="25" fill="#c0efff" class="bold">Найти сечение на отметке</text>
+<rect x="49" y="440" width="802" height="335" rx="21" fill="#100c2c"/>
+<rect x="49" y="434" width="802" height="335" rx="21" fill="#204b4e" stroke="#91f6a4" stroke-width="2"/>
+<rect x="56" y="441" width="788" height="47" rx="14" fill="#246e62"/>
+<rect x="66" y="450" width="37" height="29" rx="9" fill="#91f6a4"/>
+<text x="84" y="471" font-size="17" fill="#241744" class="code" text-anchor="middle">02</text>
+<text x="118" y="473" font-size="28" fill="#fff" class="bold">Отметки и картограмма</text>
+<rect x="57" y="495" width="786" height="58" rx="11" fill="#211a40"/>
+<rect x="67" y="503" width="244" height="42" rx="11" fill="#91f6a4" stroke="#14102a" stroke-width="2"/>
+<text x="189" y="531" font-size="24" fill="#231539" class="code" text-anchor="middle">VO</text>
+<text x="328" y="532" font-size="25" fill="#d1ffdf" class="bold">Подписать отклонение по высоте</text>
+<rect x="57" y="562" width="786" height="58" rx="11" fill="#2b2150"/>
+<rect x="67" y="570" width="244" height="42" rx="11" fill="#91f6a4" stroke="#14102a" stroke-width="2"/>
+<text x="189" y="598" font-size="24" fill="#231539" class="code" text-anchor="middle">OL</text>
+<text x="328" y="599" font-size="25" fill="#d1ffdf" class="bold">Подписать отклонение от линии</text>
+<rect x="57" y="629" width="786" height="58" rx="11" fill="#211a40"/>
+<rect x="67" y="637" width="244" height="42" rx="11" fill="#91f6a4" stroke="#14102a" stroke-width="2"/>
+<text x="189" y="665" font-size="24" fill="#231539" class="code" text-anchor="middle">KG</text>
+<text x="328" y="666" font-size="25" fill="#d1ffdf" class="bold">Сделать картограмму</text>
+<rect x="57" y="696" width="786" height="58" rx="11" fill="#2b2150"/>
+<rect x="67" y="704" width="244" height="42" rx="11" fill="#91f6a4" stroke="#14102a" stroke-width="2"/>
+<text x="189" y="732" font-size="24" fill="#231539" class="code" text-anchor="middle">KGM / KGT</text>
+<text x="328" y="733" font-size="25" fill="#d1ffdf" class="bold">Объёмы и ведомость</text>
+<rect x="49" y="787" width="802" height="268" rx="21" fill="#100c2c"/>
+<rect x="49" y="781" width="802" height="268" rx="21" fill="#492970" stroke="#dfa7ff" stroke-width="2"/>
+<rect x="56" y="788" width="788" height="47" rx="14" fill="#743f9f"/>
+<rect x="66" y="797" width="37" height="29" rx="9" fill="#dfa7ff"/>
+<text x="84" y="818" font-size="17" fill="#241744" class="code" text-anchor="middle">03</text>
+<text x="118" y="820" font-size="28" fill="#fff" class="bold">Выбор и оформление</text>
+<rect x="57" y="842" width="786" height="58" rx="11" fill="#211a40"/>
+<rect x="67" y="850" width="244" height="42" rx="11" fill="#dfa7ff" stroke="#14102a" stroke-width="2"/>
+<text x="189" y="878" font-size="24" fill="#231539" class="code" text-anchor="middle">VID</text>
+<text x="328" y="879" font-size="25" fill="#f3d8ff" class="bold">Выделить по размеру</text>
+<rect x="57" y="909" width="786" height="58" rx="11" fill="#2b2150"/>
+<rect x="67" y="917" width="244" height="42" rx="11" fill="#dfa7ff" stroke="#14102a" stroke-width="2"/>
+<text x="189" y="945" font-size="24" fill="#231539" class="code" text-anchor="middle">LWDEEP</text>
+<text x="328" y="946" font-size="25" fill="#f3d8ff" class="bold">Сменить цвет или вес линий</text>
+<rect x="57" y="976" width="786" height="58" rx="11" fill="#211a40"/>
+<rect x="67" y="984" width="244" height="42" rx="11" fill="#dfa7ff" stroke="#14102a" stroke-width="2"/>
+<text x="189" y="1012" font-size="24" fill="#231539" class="code" text-anchor="middle">RS</text>
+<text x="328" y="1013" font-size="25" fill="#f3d8ff" class="bold">Развернуть стрелку</text>
+<rect x="49" y="1067" width="802" height="201" rx="21" fill="#100c2c"/>
+<rect x="49" y="1061" width="802" height="201" rx="21" fill="#5e355a" stroke="#ffce78" stroke-width="2"/>
+<rect x="56" y="1068" width="788" height="47" rx="14" fill="#85476c"/>
+<rect x="66" y="1077" width="37" height="29" rx="9" fill="#ffce78"/>
+<text x="84" y="1098" font-size="17" fill="#241744" class="code" text-anchor="middle">04</text>
+<text x="118" y="1100" font-size="28" fill="#fff" class="bold">Тесты и обслуживание</text>
+<rect x="57" y="1122" width="786" height="58" rx="11" fill="#211a40"/>
+<rect x="67" y="1130" width="244" height="42" rx="11" fill="#ffce78" stroke="#14102a" stroke-width="2"/>
+<text x="189" y="1158" font-size="24" fill="#231539" class="code" text-anchor="middle">RZ / RANDZ</text>
+<text x="328" y="1159" font-size="25" fill="#ffdfb1" class="bold">Сделать тестовый разброс Z</text>
+<rect x="57" y="1189" width="786" height="58" rx="11" fill="#2b2150"/>
+<rect x="67" y="1197" width="244" height="42" rx="11" fill="#ffce78" stroke="#14102a" stroke-width="2"/>
+<text x="189" y="1225" font-size="24" fill="#231539" class="code" text-anchor="middle">GCU / GCV</text>
+<text x="328" y="1226" font-size="25" fill="#ffdfb1" class="bold">Обновление и диагностика</text>
+<rect x="49" y="1278" width="802" height="119" rx="20" fill="#100c29"/>
+<rect x="49" y="1274" width="802" height="119" rx="20" fill="#302154" stroke="#7358a1" stroke-width="2"/>
+<text x="70" y="1304" font-size="21" fill="#f1dbff" class="bold">APPLOAD → LWDEEP и RZ загружаются вручную</text>
+<text x="70" y="1338" font-size="21" fill="#e4d3ff" class="">LWDEEP: правка блока видна и вне выделения</text>
+<text x="70" y="1370" font-size="21" fill="#ffdfb1" class="">RZ: меняет Z точек. Только тестовая копия DWG</text>
+</svg>
