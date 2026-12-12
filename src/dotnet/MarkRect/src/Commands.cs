@@ -165,6 +165,7 @@ namespace MarkRect
             {
                 if (Plugin.CommitEdit(doc, st, true))
                 {
+                    Plugin.Refresh(doc);   // внутри команды лист не переключается - рисовать можно сразу
                     Plugin.Msg(doc, "\nMarkRect: рамки запомнены. ЗАМОК ЗАКРЫТ.");
                     Plugin.Report(doc);
                 }

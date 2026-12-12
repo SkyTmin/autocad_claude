@@ -70,6 +70,8 @@ namespace MarkRect
             public int PtCvport;
             public PointMonitorEventHandler Pm;
             public CommandEventHandler CmdStart;
+            public LayoutSwitchingEventHandler LayoutSwitching;
+            public LayoutSwitchedEventHandler LayoutSwitched;
             public CommandEventHandler CmdEnd;
             public DatabaseIOEventHandler BeginSave;
             public DatabaseIOEventHandler SaveDone;
@@ -80,6 +82,18 @@ namespace MarkRect
         private static readonly List<AcPolyline> Zombies = new List<AcPolyline>();
         private static bool _on = true;
         private static bool _swallowUp;
+
+        // Временную графику трогаем только в двух безопасных местах:
+        //  - СТИРАЕМ до переключения листа/чертежа, пока его видовые экраны живы;
+        //  - РИСУЕМ на Idle, когда AutoCAD закончил переключение и ничем не занят.
+        // Раньше рамки стирались и рисовались прямо в событиях «чертёж
+        // активирован» / «лист переключён»: к этому моменту старых видовых экранов
+        // уже нет, а стирание шло по их номерам. Шамиль ловил вылет AutoCAD ровно
+        // при открытии нового чертежа и переключении листа (#016).
+        private static bool _dirty = true;
+        private static Drawn _pendingToggle;
+        private static Document _pendingToggleDoc;
+        private static Document _shownDoc;   // чей набор рамок сейчас нарисован
 
         // ===================================================================
         //  Загрузка
@@ -94,14 +108,11 @@ namespace MarkRect
                 foreach (Document d in dm) Attach(d);
                 dm.DocumentCreated += (s, e) => Safe(() => Attach(e.Document));
                 dm.DocumentToBeDestroyed += (s, e) => Safe(() => Detach(e.Document));
-                dm.DocumentActivated += (s, e) => Safe(() => Refresh(e.Document));
+                dm.DocumentToBeDeactivated += (s, e) => Safe(() => EraseOwn(e.Document));
+                dm.DocumentActivated += (s, e) => { _dirty = true; };
                 CoreApp.PreTranslateMessage += OnMessage;
-                try
-                {
-                    LayoutManager.Current.LayoutSwitched += (s, e) => Safe(() => Refresh(dm.MdiActiveDocument));
-                }
-                catch { }
-                Refresh(dm.MdiActiveDocument);
+                CoreApp.Idle += OnIdle;
+                _dirty = true;   // первая отрисовка - на Idle, не во время загрузки
                 // Состояние вкл/выкл берётся из settings.txt и переживает перезапуск
                 // AutoCAD: выключенный плагин не рисует и не перехватывает щелчки.
                 Msg(dm.MdiActiveDocument, _on
@@ -193,9 +204,17 @@ namespace MarkRect
 
             // Перед сохранением / закрытием: если замок открыт, правки рамок
             // запоминаются, а временные полилинии убираются из чертежа.
+            st.LayoutSwitching = (s, e) => Safe(() => EraseOwn(doc));
+            st.LayoutSwitched = (s, e) => { _dirty = true; };
+            doc.LayoutSwitching += st.LayoutSwitching;
+            doc.LayoutSwitched += st.LayoutSwitched;
+
             st.CmdStart = (s, e) => Safe(() =>
             {
-                if (st.Editing && SaveCommands.Contains(e.GlobalCommandName.ToUpperInvariant()))
+                var cmd = e.GlobalCommandName.ToUpperInvariant();
+                // VPORTS пересоздаёт видовые экраны модели: стираем, пока старые живы
+                if (cmd == "VPORTS" || cmd == "-VPORTS") EraseOwn(doc);
+                if (st.Editing && SaveCommands.Contains(cmd))
                 {
                     CommitEdit(doc, st, false);
                     Msg(doc, "\nMarkRect: перед сохранением правки рамок запомнены, замок закрыт.");
@@ -211,10 +230,10 @@ namespace MarkRect
                     // отмена могла вернуть в чертёж полилинии режима правки - убираем
                     if (!st.Editing && HasLayer(doc.Database, EditLayer))
                         using (doc.LockDocument()) RemoveLayerContents(doc.Database, EditLayer, null);
-                    Refresh(doc);
+                    _dirty = true;
                 }
                 else if (c == "VPORTS" || c == "-VPORTS")
-                    Refresh(doc);
+                    _dirty = true;
             });
             doc.CommandEnded += st.CmdEnd;
 
@@ -233,18 +252,22 @@ namespace MarkRect
                 doc.Editor.PointMonitor -= st.Pm;
                 doc.CommandWillStart -= st.CmdStart;
                 doc.CommandEnded -= st.CmdEnd;
+                doc.LayoutSwitching -= st.LayoutSwitching;
+                doc.LayoutSwitched -= st.LayoutSwitched;
                 doc.Database.BeginSave -= st.BeginSave;
                 doc.Database.SaveComplete -= st.SaveDone;
             }
             catch { }
 
-            var tm = TransientManager.CurrentTransientManager;
+            // Графику закрываемого чертежа не трогаем: его виды уже разбираются.
+            // Объекты держим в памяти, а не освобождаем: освобождать то, на что
+            // ещё может ссылаться графика AutoCAD, опаснее, чем не освобождать.
             foreach (var d in AllDrawn.Where(x => x.Owner == doc).ToList())
             {
-                try { tm.EraseTransient(d.Pl, d.Vps); } catch { }
-                Zombies.Add(d.Pl);   // не удаляем объект из памяти: безопаснее для AutoCAD
+                Zombies.Add(d.Pl);
                 AllDrawn.Remove(d);
             }
+            if (_pendingToggleDoc == doc) { _pendingToggle = null; _pendingToggleDoc = null; }
             States.Remove(doc);
         }
 
@@ -302,19 +325,50 @@ namespace MarkRect
             return pl;
         }
 
-        private static void ClearAll(Document active)
+        /// <summary>
+        /// Стереть рамки чертежа. Только для активного чертежа и только пока его
+        /// видовые экраны те же, на которых рамки рисовались: до переключения
+        /// листа, до смены чертежа, до VPORTS, либо из команды/Idle без переключения.
+        /// </summary>
+        internal static void EraseOwn(Document doc)
         {
+            _pendingToggle = null;
+            _pendingToggleDoc = null;
+            if (doc == null || doc != CoreApp.DocumentManager.MdiActiveDocument) return;
+            if (_shownDoc == doc) _shownDoc = null;
             var tm = TransientManager.CurrentTransientManager;
-            foreach (var d in AllDrawn.ToList())
+            foreach (var d in AllDrawn.Where(x => x.Owner == doc).ToList())
             {
                 bool ok = false;
                 try { ok = tm.EraseTransient(d.Pl, d.Vps); } catch { }
-                if (ok || d.Owner == active)
+                if (ok) d.Pl.Dispose(); else Zombies.Add(d.Pl);
+                AllDrawn.Remove(d);
+            }
+        }
+
+        /// <summary>Отложенная работа: перерисовка после переключений и переключение цвета по щелчку.</summary>
+        private static void OnIdle(object sender, EventArgs e)
+        {
+            try
+            {
+                var doc = CoreApp.DocumentManager.MdiActiveDocument;
+                if (doc == null || !doc.Editor.IsQuiescent) return;
+                if (_shownDoc != doc) _dirty = true;   // например, вернулись в AutoCAD из другой программы
+                if (_dirty)
                 {
-                    if (ok) d.Pl.Dispose(); else Zombies.Add(d.Pl);
-                    AllDrawn.Remove(d);
+                    _dirty = false;
+                    Safe(() => Refresh(doc));
+                }
+                if (_pendingToggle != null)
+                {
+                    var d = _pendingToggle;
+                    var owner = _pendingToggleDoc;
+                    _pendingToggle = null;
+                    _pendingToggleDoc = null;
+                    if (owner == doc && AllDrawn.Contains(d)) Safe(() => Toggle(doc, d));
                 }
             }
+            catch { }
         }
 
         /// <summary>Перерисовать рамки активного чертежа по файлам.</summary>
@@ -326,7 +380,8 @@ namespace MarkRect
             if (st == null) return;
 
             _on = Store.On;
-            ClearAll(doc);
+            EraseOwn(doc);
+            _shownDoc = doc;
             if (!_on) return;
 
             bool model = InModel();
@@ -446,7 +501,9 @@ namespace MarkRect
 
                 e.Handled = true;
                 _swallowUp = true;
-                Toggle(doc, d);
+                // Саму графику меняем на Idle, а не внутри обработки сообщения мыши.
+                _pendingToggle = d;
+                _pendingToggleDoc = doc;
             }
             catch { }
         }
@@ -577,7 +634,8 @@ namespace MarkRect
 
             st.Editing = false;
             st.EditMap = null;
-            Refresh(doc);
+            // Может вызываться в начале QSAVE/CLOSE: перерисуем, когда AutoCAD освободится.
+            _dirty = true;
             return true;
         }
 
