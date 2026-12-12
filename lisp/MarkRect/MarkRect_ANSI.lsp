@@ -2,10 +2,15 @@
 ;;;  MarkRect.lsp  -  рамки-метки "надо исправить / готово" для AutoCAD / Civil 3D
 ;;;
 ;;;  Красная рамка = надо исправить, зелёная = готово.
-;;;  Геометрия рамок хранится в общем файле (*mk-file*) и одинакова во ВСЕХ
-;;;  чертежах: открыл любой чертёж или создал новый - рамки появились на тех же
-;;;  координатах. Цвет (красный/зелёный) свой у каждого чертежа и сохраняется
-;;;  вместе с чертежом.
+;;;
+;;;  Рамки НЕ являются частью чертежа:
+;;;   - не печатаются (слой непечатаемый);
+;;;   - не сохраняются в DWG: перед сохранением лисп убирает рамки, свой слой
+;;;     и свою регистрацию из чертежа, после сохранения рисует их обратно;
+;;;   - их появление, щелчки и удаление не помечают чертёж как изменённый.
+;;;  Координаты рамок лежат в файле *mk-file* (общие для всех чертежей),
+;;;  статусы (какие рамки зелёные) - в файле status.txt рядом, отдельно
+;;;  для каждого чертежа (по полному пути к файлу).
 ;;;
 ;;;  Рамки, нарисованные в листе, ставятся во ВСЕ листы чертежа.
 ;;;  Рамки, нарисованные в Модели, ставятся только в Модель.
@@ -26,10 +31,11 @@
 (vl-load-com)
 
 ;;; ----------------------------- НАСТРОЙКИ ------------------------------------
-;;; Слой для рамок. Не печатается.
+;;; Слой для рамок. Не печатается и не сохраняется в чертеже.
 (setq *mk-layer* "MARK_PRAVKI")
 ;;; Файл, где хранятся координаты рамок. Можно указать свой путь, например
-;;; (setq *mk-file* "D:\\Работа\\marks.txt") - путь лучше латиницей.
+;;; (setq *mk-file* "D:\\Rabota\\MarkRect\\marks.txt") - путь лучше латиницей.
+;;; Файл статусов status.txt будет лежать в той же папке.
 (setq *mk-file*
   (strcat (cond ((getenv "APPDATA")) ((getvar "ROAMABLEROOTPREFIX")))
           "\\MarkRect\\marks.txt"))
@@ -41,12 +47,13 @@
 ;;; ---------------------------------------------------------------------------
 
 (setq *mk-app* "MARKRECT")
+(setq *mk-stfile* (strcat (vl-filename-directory *mk-file*) "\\status.txt"))
 
 ;;; ===================== служебные функции ===================================
 
 (defun mk:doc () (vla-get-activedocument (vlax-get-acad-object)))
 
-;;; Состояния хранятся в реестре AutoCAD - общие для всех чертежей и сеансов
+;;; Вкл/выкл и замок хранятся в реестре AutoCAD - общие для всех чертежей
 (defun mk:on-p ()     (/= (getenv "MarkRectOn") "0"))
 (defun mk:locked-p () (/= (getenv "MarkRectLock") "0"))
 
@@ -56,7 +63,27 @@
           s (substr s (+ p 1 (strlen d)))))
   (reverse (cons s r)))
 
+(defun mk:mkdirs (dir / parent)
+  (if (and dir (/= dir "") (not (vl-file-directory-p dir)))
+    (progn
+      (setq parent (vl-filename-directory dir))
+      (if (and parent (/= parent "") (/= parent dir)) (mk:mkdirs parent))
+      (vl-mkdir dir))))
+
+;;; Выполнить функцию так, чтобы чертёж не стал "изменённым"
+(defun mk:quietly (mk$q / mk$r)
+  (if acad-push-dbmod (acad-push-dbmod))
+  (setq mk$r (vl-catch-all-apply mk$q nil))
+  (if acad-pop-dbmod (acad-pop-dbmod))
+  (if (vl-catch-all-error-p mk$r)
+    (progn
+      (princ (strcat "\nMarkRect ошибка: " (vl-catch-all-error-message mk$r)))
+      nil)
+    mk$r))
+
+;;; ===================== файл координат =======================================
 ;;; Запись рамки: (id space x1 y1 x2 y2), space = "P" (лист) или "M" (модель)
+
 (defun mk:norm (r / x1 y1 x2 y2)
   (setq x1 (nth 2 r) y1 (nth 3 r) x2 (nth 4 r) y2 (nth 5 r))
   (list (car r) (cadr r) (min x1 x2) (min y1 y2) (max x1 x2) (max y1 y2)))
@@ -79,13 +106,6 @@
       (close f)))
   (reverse res))
 
-(defun mk:mkdirs (dir / parent)
-  (if (and dir (/= dir "") (not (vl-file-directory-p dir)))
-    (progn
-      (setq parent (vl-filename-directory dir))
-      (if (and parent (/= parent "") (/= parent dir)) (mk:mkdirs parent))
-      (vl-mkdir dir))))
-
 (defun mk:write (recs / f)
   (mk:mkdirs (vl-filename-directory *mk-file*))
   (if (setq f (open *mk-file* "w"))
@@ -106,10 +126,63 @@
 (defun mk:next-id (recs)
   (1+ (apply 'max (cons 0 (mapcar '(lambda (r) (atoi (car r))) recs)))))
 
+;;; ===================== файл статусов ========================================
+;;; Строка: ПУТЬ_К_ЧЕРТЕЖУ|ЛИСТ|id  - значит эта рамка на этом листе зелёная.
+
+(defun mk:norm-path (s) (strcase (vl-string-translate "/" "\\" s)))
+
+(defun mk:doc-key ()
+  (if (= (getvar "DWGTITLED") 1)
+    (mk:norm-path (strcat (getvar "DWGPREFIX") (getvar "DWGNAME")))
+    (strcat "*NEW*" (strcase (getvar "DWGNAME")))))
+
+(defun mk:st-read (/ f l p res)
+  (if (and (findfile *mk-stfile*) (setq f (open *mk-stfile* "r")))
+    (progn
+      (while (setq l (read-line f))
+        (if (= (length (setq p (mk:split l "|"))) 3) (setq res (cons p res))))
+      (close f)))
+  (reverse res))
+
+(defun mk:st-write (lst / f)
+  (mk:mkdirs (vl-filename-directory *mk-stfile*))
+  (if (setq f (open *mk-stfile* "w"))
+    (progn
+      (foreach p lst
+        (write-line (strcat (car p) "|" (cadr p) "|" (caddr p)) f))
+      (close f))))
+
+;;; Зелёные рамки чертежа: (("ЛИСТ" . "id") ...)
+(defun mk:st-greens (key)
+  (mapcar '(lambda (p) (cons (cadr p) (caddr p)))
+          (vl-remove-if-not '(lambda (p) (= (car p) key)) (mk:st-read))))
+
+;;; Запомнить статусы текущего чертежа так, как они сейчас на экране
+(defun mk:st-store (/ key lst)
+  (setq key (mk:doc-key)
+        lst (vl-remove-if '(lambda (p) (= (car p) key)) (mk:st-read)))
+  (foreach m (mk:all-markers)
+    (if (= (vla-get-color (vlax-ename->vla-object (car m))) *mk-green*)
+      (setq lst (append lst (list (list key (caddr m) (cadr m)))))))
+  (mk:st-write lst))
+
+;;; "Сохранить как" - статусы переезжают под новое имя файла
+(defun mk:st-migrate (old new / lst add)
+  (if (and old new (/= old new))
+    (progn
+      (setq lst (vl-remove-if '(lambda (p) (= (car p) new)) (mk:st-read)))
+      (foreach p lst
+        (if (= (car p) old)
+          (setq add (cons (list new (cadr p) (caddr p)) add))))
+      (if (= (substr old 1 5) "*NEW*")
+        (setq lst (vl-remove-if '(lambda (p) (= (car p) old)) lst)))
+      (mk:st-write (append lst (reverse add))))))
+
+;;; ===================== слой =================================================
+
 (defun mk:regapp ()
   (if (not (tblsearch "APPID" *mk-app*)) (regapp *mk-app*)))
 
-;;; Слой рамок (создаёт, если нет)
 (defun mk:layer (/ lays lay)
   (setq lays (vla-get-layers (mk:doc))
         lay  (vl-catch-all-apply 'vla-item (list lays *mk-layer*)))
@@ -119,7 +192,7 @@
       (vla-put-color lay *mk-red*)
       (vla-put-plottable lay :vlax-false)
       (vl-catch-all-apply 'vla-put-description
-                          (list lay "Метки правок MarkRect, не печатается"))))
+                          (list lay "Метки правок MarkRect, не печатается и не сохраняется"))))
   lay)
 
 ;;; Привести слой к текущему состоянию: вкл/выкл и замок
@@ -192,9 +265,10 @@
 
 ;;; Все рамки чертежа: ((ename id ИМЯ_ЛИСТА) ...)
 (defun mk:all-markers (/ ss i e res)
-  (if (setq ss (ssget "_X" (list '(0 . "LWPOLYLINE")
-                                 (cons 8 *mk-layer*)
-                                 (list -3 (list *mk-app*)))))
+  (if (and (tblsearch "APPID" *mk-app*)
+           (setq ss (ssget "_X" (list '(0 . "LWPOLYLINE")
+                                      (cons 8 *mk-layer*)
+                                      (list -3 (list *mk-app*))))))
     (repeat (setq i (sslength ss))
       (setq e (ssname ss (setq i (1- i))))
       (setq res (cons (list e (mk:get-id e) (strcase (cdr (assoc 410 (entget e))))) res))))
@@ -203,8 +277,9 @@
 ;;; Синхронизация чертежа с файлом.
 ;;; strict = T : лишние рамки удаляются, сдвинутые возвращаются на место.
 ;;; strict = nil : только дорисовываются недостающие.
-(defun mk:sync-core (recs strict / marks lo tab sp blk mine kept r col)
-  (setq marks (mk:all-markers))
+(defun mk:sync-core (recs strict / marks greens lo tab sp blk mine kept r col)
+  (setq marks  (mk:all-markers)
+        greens (mk:st-greens (mk:doc-key)))
   (vlax-for lo (vla-get-layouts (mk:doc))
     (setq tab  (strcase (vla-get-name lo))
           sp   (if (= tab "MODEL") "M" "P")
@@ -225,25 +300,41 @@
              (entdel (cdr m))
              (mk:make blk r col))))
         (strict (entdel (cdr m)))))
-    ;; недостающие - рисуем красными
+    ;; недостающие - цвет берём из файла статусов
     (foreach r recs
       (if (and (= (cadr r) sp) (not (assoc (car r) kept)))
-        (mk:make blk r *mk-red*))))
+        (mk:make blk r (if (member (cons tab (car r)) greens) *mk-green* *mk-red*)))))
   T)
 
 (defun mk:sync (recs strict)
   (if (or (mk:on-p) (tblsearch "LAYER" *mk-layer*))
-    (progn
-      (mk:regapp)
-      (mk:apply-state)
-      (if (mk:on-p)
-        (mk:unlocked (function (lambda () (mk:sync-core recs strict))))))))
+    (mk:quietly
+      (function (lambda ()
+        (mk:regapp)
+        (mk:apply-state)
+        (if (mk:on-p)
+          (mk:unlocked (function (lambda () (mk:sync-core recs strict)))))))))
+  (princ))
 
-;;; Синхронизация, после которой чертёж не считается изменённым
 (defun mk:quiet-sync ()
-  (if acad-push-dbmod (acad-push-dbmod))
   (vl-catch-all-apply 'mk:sync (list (mk:read) (mk:locked-p)))
-  (if acad-pop-dbmod (acad-pop-dbmod))
+  (princ))
+
+;;; Убрать из чертежа всё своё: рамки, слой, регистрацию (перед сохранением)
+(defun mk:strip (/ ss i lay)
+  (if (tblsearch "LAYER" *mk-layer*)
+    (progn
+      (setq lay (mk:layer))
+      (vl-catch-all-apply 'vla-put-lock (list lay :vlax-false))
+      (if (setq ss (ssget "_X" (list (cons 8 *mk-layer*))))
+        (repeat (setq i (sslength ss))
+          (entdel (ssname ss (setq i (1- i))))))
+      (vl-catch-all-apply 'vla-delete (list lay))))
+  (if (tblsearch "APPID" *mk-app*)
+    (vl-catch-all-apply
+      (function (lambda ()
+        (vla-delete (vla-item (vla-get-registeredapplications (mk:doc)) *mk-app*))))
+      nil))
   (princ))
 
 ;;; Сколько осталось на текущем листе
@@ -262,9 +353,12 @@
 
 (defun mk:toggle (e / o)
   (setq o (vlax-ename->vla-object e))
-  (mk:unlocked
+  (mk:quietly
     (function (lambda ()
-      (vla-put-color o (if (= (vla-get-color o) *mk-green*) *mk-red* *mk-green*)))))
+      (mk:unlocked
+        (function (lambda ()
+          (vla-put-color o (if (= (vla-get-color o) *mk-green*) *mk-red* *mk-green*)))))
+      (mk:st-store))))
   (mk:report))
 
 ;;; ===================== реакторы ============================================
@@ -289,7 +383,30 @@
 
 ;;; Переход на другой лист - дорисовать / поправить рамки
 (defun mk:cb-layout (rea args)
-  (if (and (mk:on-p) (mk:locked-p)) (mk:quiet-sync))
+  (if (or *mk-restore* (and (mk:on-p) (mk:locked-p)))
+    (progn (setq *mk-restore* nil) (mk:quiet-sync)))
+  (princ))
+
+;;; Перед сохранением - убрать рамки из чертежа
+(defun mk:cb-beginsave (rea args)
+  (setq *mk-savekey* (mk:doc-key))
+  (if (and (not (mk:locked-p)) (mk:all-markers))
+    (princ "\nMarkRect: замок открыт. Правки рамок, не сохранённые через MKLOCK, сбросятся."))
+  (vl-catch-all-apply 'mk:strip nil)
+  (setq *mk-restore* T)
+  (princ))
+
+;;; Сохранение прошло - если имя файла поменялось, перенести статусы
+(defun mk:cb-savedone (rea args / nm)
+  (setq nm (car args))
+  (vl-catch-all-apply 'mk:st-migrate
+    (list *mk-savekey* (if (= (type nm) 'STR) (mk:norm-path nm) (mk:doc-key))))
+  (princ))
+
+;;; Команда закончилась - если было сохранение, вернуть рамки
+(defun mk:cb-cmdend (rea args)
+  (if *mk-restore*
+    (progn (setq *mk-restore* nil) (mk:quiet-sync)))
   (princ))
 
 ;;; ===================== команды =============================================
@@ -343,7 +460,8 @@
     "\n  Двигай и растягивай рамки обычными командами или ручками, лишние удаляй."
     "\n  Новые: MKADD или RECTANG на слое " *mk-layer* "."
     "\n  Щелчок по рамке сейчас просто выделяет её, цвет не меняет."
-    "\n  Закончил - MKLOCK, находясь на этом же листе."))
+    "\n  Закончил - MKLOCK, находясь на этом же листе."
+    "\n  Не сохраняй чертёж до MKLOCK: правки рамок сбросятся."))
   (princ))
 
 (defun c:MKLOCK (/ tab sp recs other n0 nid ss i e ed b id o used mine ok)
@@ -353,32 +471,34 @@
         other (vl-remove-if '(lambda (r) (= (cadr r) sp)) recs)
         n0    (- (length recs) (length other))
         nid   (mk:next-id recs))
-  (mk:regapp)
-  (mk:layer)
   ;; собрать все полилинии слоя на текущем листе
-  (mk:unlocked
+  (mk:quietly
     (function (lambda ()
-      (if (setq ss (ssget "_X" (list '(0 . "LWPOLYLINE") (cons 8 *mk-layer*))))
-        (repeat (setq i (sslength ss))
-          (setq e  (ssname ss (setq i (1- i)))
-                ed (entget e))
-          (if (= (strcase (cdr (assoc 410 ed))) tab)
-            (progn
-              (setq b (mk:ent-box e))
-              (if (and (> (- (caddr b) (car b)) 1e-6)
-                       (> (- (cadddr b) (cadr b)) 1e-6))
+      (mk:regapp)
+      (mk:layer)
+      (mk:unlocked
+        (function (lambda ()
+          (if (setq ss (ssget "_X" (list '(0 . "LWPOLYLINE") (cons 8 *mk-layer*))))
+            (repeat (setq i (sslength ss))
+              (setq e  (ssname ss (setq i (1- i)))
+                    ed (entget e))
+              (if (= (strcase (cdr (assoc 410 ed))) tab)
                 (progn
-                  (setq id (mk:get-id e)
-                        o  (vlax-ename->vla-object e))
-                  (if (or (null id) (member id used))
+                  (setq b (mk:ent-box e))
+                  (if (and (> (- (caddr b) (car b)) 1e-6)
+                           (> (- (cadddr b) (cadr b)) 1e-6))
                     (progn
-                      (setq id  (itoa nid)
-                            nid (1+ nid))
-                      (mk:set-id e id)))
-                  (if (not (member (vla-get-color o) (list *mk-red* *mk-green*)))
-                    (vla-put-color o *mk-red*))
-                  (setq used (cons id used)
-                        mine (cons (cons id (cons sp b)) mine)))))))))))
+                      (setq id (mk:get-id e)
+                            o  (vlax-ename->vla-object e))
+                      (if (or (null id) (member id used))
+                        (progn
+                          (setq id  (itoa nid)
+                                nid (1+ nid))
+                          (mk:set-id e id)))
+                      (if (not (member (vla-get-color o) (list *mk-red* *mk-green*)))
+                        (vla-put-color o *mk-red*))
+                      (setq used (cons id used)
+                            mine (cons (cons id (cons sp b)) mine))))))))))))))
   (setq ok T)
   (if (and (> n0 0) (null mine))
     (progn
@@ -392,6 +512,7 @@
         (setenv "MarkRectOn" "1")
         (setenv "MarkRectLock" "1")
         (mk:sync (mk:read) T)
+        (mk:quietly (function mk:st-store))
         (princ (strcat "\nMarkRect: запомнено рамок: " (itoa (length mine))
                        ". ЗАМОК ЗАКРЫТ."))
         (mk:report)))
@@ -403,10 +524,13 @@
   (setq k (getkword "\nСбросить ВСЕ рамки этого чертежа в красный? [Да/Нет] <Нет>: "))
   (if (= k "Да")
     (progn
-      (mk:unlocked
+      (mk:quietly
         (function (lambda ()
-          (foreach m (mk:all-markers)
-            (vla-put-color (vlax-ename->vla-object (car m)) *mk-red*)))))
+          (mk:unlocked
+            (function (lambda ()
+              (foreach m (mk:all-markers)
+                (vla-put-color (vlax-ename->vla-object (car m)) *mk-red*)))))
+          (mk:st-store))))
       (princ "\nMarkRect: все рамки снова красные.")
       (mk:report)))
   (princ))
@@ -434,19 +558,32 @@
     "\n  MKT     - переключать цвет указанием"
     "\n  MKSYNC  - вернуть рамки к сохранённым"
     "\n  Щелчок по рамке (замок закрыт) - красный / зелёный."
-    "\n  Файл рамок: " *mk-file*
+    "\n  Рамки не печатаются и не сохраняются в чертеже."
+    "\n  Файл рамок:    " *mk-file*
+    "\n  Файл статусов: " *mk-stfile*
     "\n  Сейчас: " (if (mk:on-p) "включено" "выключено")
     ", " (if (mk:locked-p) "замок закрыт" "замок открыт")))
   (princ))
 
 ;;; ===================== запуск при загрузке =================================
 
-(if *mk-reactor* (vl-catch-all-apply 'vlr-remove (list *mk-reactor*)))
-(setq *mk-busy* nil)
-(setq *mk-reactor*
-  (vlr-miscellaneous-reactor "MarkRect"
-    '((:vlr-pickfirstModified . mk:cb-pick)
-      (:vlr-layoutSwitched    . mk:cb-layout))))
+(foreach r (cons *mk-reactor* *mk-reactors*)   ; *mk-reactor* - от первой версии
+  (if r (vl-catch-all-apply 'vlr-remove (list r))))
+(setq *mk-reactor* nil)
+(setq *mk-busy* nil
+      *mk-restore* nil)
+(setq *mk-reactors*
+  (list
+    (vlr-miscellaneous-reactor "MarkRect"
+      '((:vlr-pickfirstModified . mk:cb-pick)
+        (:vlr-layoutSwitched    . mk:cb-layout)))
+    (vlr-dwg-reactor "MarkRect"
+      '((:vlr-beginSave    . mk:cb-beginsave)
+        (:vlr-saveComplete . mk:cb-savedone)))
+    (vlr-command-reactor "MarkRect"
+      '((:vlr-commandEnded     . mk:cb-cmdend)
+        (:vlr-commandCancelled . mk:cb-cmdend)
+        (:vlr-commandFailed    . mk:cb-cmdend)))))
 
 (mk:quiet-sync)
 (princ (strcat "\nMarkRect загружен ("
