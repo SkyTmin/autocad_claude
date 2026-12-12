@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage SchemaVersion="1.0" AutodeskProduct="AutoCAD" ProductType="Application"
+                    Name="MarkRect" AppVersion="1.0.0"
+                    Description="Рамки правок: красная - исправить, зелёная - готово. Не сохраняются в чертеже."
+                    Author="MarkRect"
+                    ProductCode="{16ABCD7D-5D7C-422D-A9B8-BCFCDEC45FC7}"
+                    UpgradeCode="{AACBB79A-AF58-40C3-9524-33A80D0E3851}">
+  <CompanyDetails Name="MarkRect" />
+
+  <!-- AutoCAD / Civil 3D 2021, 2022, 2023, 2024 (.NET Framework 4.8) -->
+  <Components Description="AutoCAD 2021-2024">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R24.0" SeriesMax="R24.3" />
+    <ComponentEntry AppName="MarkRect" ModuleName="./Contents/R24/MarkRect.dll"
+                    AppDescription="MarkRect" LoadOnAutoCADStartup="True" />
+  </Components>
+
+  <!-- AutoCAD / Civil 3D 2025, 2026 (.NET 8) -->
+  <Components Description="AutoCAD 2025-2026">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R25.0" SeriesMax="R25.1" />
+    <ComponentEntry AppName="MarkRect" ModuleName="./Contents/R25/MarkRect.dll"
+                    AppDescription="MarkRect" LoadOnAutoCADStartup="True" />
+  </Components>
+
+  <!-- AutoCAD / Civil 3D 2027 (.NET 10) -->
+  <Components Description="AutoCAD 2027">
+    <RuntimeRequirements OS="Win64" Platform="AutoCAD*" SeriesMin="R26.0" SeriesMax="R26.9" />
+    <ComponentEntry AppName="MarkRect" ModuleName="./Contents/R26/MarkRect.dll"
+                    AppDescription="MarkRect" LoadOnAutoCADStartup="True" />
+  </Components>
+</ApplicationPackage>
