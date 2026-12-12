@@ -339,9 +339,13 @@ namespace MarkRect
             var tm = TransientManager.CurrentTransientManager;
             foreach (var d in AllDrawn.Where(x => x.Owner == doc).ToList())
             {
-                bool ok = false;
-                try { ok = tm.EraseTransient(d.Pl, d.Vps); } catch { }
-                if (ok) d.Pl.Dispose(); else Zombies.Add(d.Pl);
+                try { tm.EraseTransient(d.Pl, d.Vps); } catch { }
+                // Полилинию НЕ освобождаем (Dispose), даже если стирание прошло.
+                // Если AutoCAD всё же держит ссылку на неё в каком-то виде, он
+                // нарисует её при ближайшей перерисовке, то есть при прокрутке
+                // или зуме, и упадёт на освобождённой памяти (П101). Пара сотен
+                // байт на рамку за сеанс — цена, которую можно заплатить.
+                Zombies.Add(d.Pl);
                 AllDrawn.Remove(d);
             }
         }
