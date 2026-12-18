@@ -95,7 +95,7 @@ def index_page(index, count):
             art += [label(360, y + 60, "из истории, не в репозитории", 17, "#ffcf7c")]
         y += 74
     art += [label(50, y + 27, "Если команды нет: APPLOAD → файл → команда", 23, "#f6d8f1", True),
-            label(50, y + 60, "LWDEEP, RZ и SRED загружай вручную", 22, "#cabbec")]
+            label(50, y + 60, "LWDEEP и RZ загружай вручную", 22, "#cabbec")]
     return page(1, count, "ШПАРГАЛКА ПО ЛИСПАМ", "01  ·  Оглавление: имя файла → задача", art, y - 131, ACCENTS[0])
 
 

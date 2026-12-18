@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="9909" viewBox="0 0 900 9909" role="img" aria-label="Шпаргалка команд Civil 3D">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="10011" viewBox="0 0 900 10011" role="img" aria-label="Шпаргалка команд Civil 3D">
 <g transform="translate(0,0)">
 <rect x="0" y="0" width="900" height="1197" rx="28" fill="#110c2c" stroke="none" stroke-width="2"/>
 <rect x="14" y="14" width="872" height="1169" rx="28" fill="#21143e" stroke="#9064d8" stroke-width="2"/>
@@ -43,9 +43,8 @@
 <text x="360" y="778" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Случайная Z для тестов</text>
 <rect x="46" y="810" width="808" height="66" rx="12" fill="#21173c" stroke="#513c75" stroke-width="2"/>
 <rect x="54" y="818" width="287" height="50" rx="9" fill="#dfa9ff" stroke="none" stroke-width="2"/>
-<text x="71" y="852" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">SRED.lsp</text>
-<text x="360" y="852" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Средние отметки</text>
-<text x="360" y="870" fill="#ffcf7c" font-family="DejaVu Sans,sans-serif" font-size="17" font-weight="400">из истории, не в репозитории</text>
+<text x="71" y="852" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">sred.lsp</text>
+<text x="360" y="852" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Средние отметки на сваях</text>
 <rect x="46" y="884" width="808" height="66" rx="12" fill="#21173c" stroke="#513c75" stroke-width="2"/>
 <rect x="54" y="892" width="287" height="50" rx="9" fill="#ffd082" stroke="none" stroke-width="2"/>
 <text x="71" y="926" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">MarkRect.dll</text>
@@ -59,7 +58,7 @@
 <text x="71" y="1074" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">acaddoc.lsp</text>
 <text x="360" y="1074" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Автозагрузка GeoClaude</text>
 <text x="50" y="1133" fill="#f6d8f1" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="700">Если команды нет: APPLOAD → файл → команда</text>
-<text x="50" y="1166" fill="#cabbec" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400">LWDEEP, RZ и SRED загружай вручную</text>
+<text x="50" y="1166" fill="#cabbec" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400">LWDEEP и RZ загружай вручную</text>
 </g>
 <g transform="translate(0,1197)">
 <rect x="0" y="0" width="900" height="1421" rx="28" fill="#110c2c" stroke="none" stroke-width="2"/>
@@ -202,9 +201,9 @@
 <text x="64" y="1036" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">указанных местах.</text>
 </g>
 <g transform="translate(0,5322)">
-<rect x="0" y="0" width="900" height="2052" rx="28" fill="#110c2c" stroke="none" stroke-width="2"/>
-<rect x="14" y="14" width="872" height="2024" rx="28" fill="#21143e" stroke="#9064d8" stroke-width="2"/>
-<rect x="26" y="26" width="848" height="2000" rx="22" fill="#281b4b" stroke="#48316f" stroke-width="2"/>
+<rect x="0" y="0" width="900" height="2154" rx="28" fill="#110c2c" stroke="none" stroke-width="2"/>
+<rect x="14" y="14" width="872" height="2126" rx="28" fill="#21143e" stroke="#9064d8" stroke-width="2"/>
+<rect x="26" y="26" width="848" height="2102" rx="22" fill="#281b4b" stroke="#48316f" stroke-width="2"/>
 <rect x="46" y="48" width="207" height="39" rx="10" fill="#ea7ac3" stroke="none" stroke-width="2"/>
 <text x="150" y="76" fill="#32143b" font-family="DejaVu Sans,sans-serif" font-size="21" font-weight="700" text-anchor="middle">CIVIL 3D  /  LISP</text>
 <rect x="752" y="48" width="101" height="39" rx="10" fill="#79dfff" stroke="none" stroke-width="2"/>
@@ -246,30 +245,33 @@
 <text x="64" y="1227" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">рядом отклонение от проекта. Только тестовая</text>
 <text x="64" y="1261" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">копия DWG.</text>
 <rect x="45" y="1302" width="809" height="76" rx="15" fill="#43316d" stroke="#79dfff" stroke-width="2"/>
-<text x="62" y="1336" fill="#79dfff" font-family="DejaVu Sans Mono,sans-serif" font-size="28" font-weight="700">SRED.lsp</text>
-<text x="62" y="1364" fill="#f2e8ff" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400">Средние отметки</text>
-<rect x="45" y="1391" width="809" height="240" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<text x="62" y="1336" fill="#79dfff" font-family="DejaVu Sans Mono,sans-serif" font-size="28" font-weight="700">sred.lsp</text>
+<text x="62" y="1364" fill="#f2e8ff" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="400">Средние отметки на сваях</text>
+<rect x="45" y="1391" width="809" height="274" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
 <rect x="61" y="1404" width="101" height="40" rx="9" fill="#79dfff" stroke="none" stroke-width="2"/>
 <text x="74" y="1433" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">SRED</text>
 <text x="64" y="1475" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Подписать средние отметки на сваях</text>
 <text x="64" y="1509" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Выдели исходные POINT вместе с окружностями</text>
-<text x="64" y="1543" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">свай. Получишь крупные подписи средних Z по</text>
-<text x="64" y="1577" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">группам, без новых точек и без изменения</text>
-<text x="64" y="1611" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">съёмки.</text>
-<rect x="45" y="1640" width="809" height="172" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
-<rect x="61" y="1653" width="118" height="40" rx="9" fill="#79dfff" stroke="none" stroke-width="2"/>
-<text x="74" y="1682" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">SRED1</text>
-<text x="64" y="1724" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Посчитать одну группу вручную</text>
-<text x="64" y="1758" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Выдели от двух точек одной группы. Получишь</text>
-<text x="64" y="1792" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">одну подпись средней отметки.</text>
-<rect x="45" y="1821" width="809" height="172" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
-<rect x="61" y="1834" width="152" height="40" rx="9" fill="#79dfff" stroke="none" stroke-width="2"/>
-<text x="74" y="1863" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">SREDSET</text>
-<text x="64" y="1905" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Настроить группировку и размер подписи</text>
-<text x="64" y="1939" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Задай радиус группировки, допустимый разброс Z</text>
-<text x="64" y="1973" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">и высоту текста.</text>
+<text x="64" y="1543" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">свай. Точки у каждой сваи собираются в группы</text>
+<text x="64" y="1577" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">по 2–3, у каждой группы появится крупная</text>
+<text x="64" y="1611" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">подпись средней Z с тремя знаками. Без</text>
+<text x="64" y="1645" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">окружностей группы ищутся по близости точек.</text>
+<rect x="45" y="1674" width="809" height="172" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="1687" width="118" height="40" rx="9" fill="#79dfff" stroke="none" stroke-width="2"/>
+<text x="74" y="1716" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">SRED1</text>
+<text x="64" y="1758" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Посчитать одну группу вручную</text>
+<text x="64" y="1792" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Выдели от двух точек одной группы. Получишь</text>
+<text x="64" y="1826" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">одну подпись средней отметки.</text>
+<rect x="45" y="1855" width="809" height="240" rx="14" fill="#201637" stroke="#57447d" stroke-width="2"/>
+<rect x="61" y="1868" width="152" height="40" rx="9" fill="#79dfff" stroke="none" stroke-width="2"/>
+<text x="74" y="1897" fill="#251631" font-family="DejaVu Sans Mono,sans-serif" font-size="24" font-weight="700">SREDSET</text>
+<text x="64" y="1939" fill="#fff7ff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Настроить группировку и размер подписи</text>
+<text x="64" y="1973" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">Задай радиус поиска от центра сваи, допустимый</text>
+<text x="64" y="2007" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">разброс Z в группе и высоту текста. По</text>
+<text x="64" y="2041" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">умолчанию 1 м, 1 м и 0.15. Enter оставляет</text>
+<text x="64" y="2075" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">текущее значение.</text>
 </g>
-<g transform="translate(0,7374)">
+<g transform="translate(0,7476)">
 <rect x="0" y="0" width="900" height="1466" rx="28" fill="#110c2c" stroke="none" stroke-width="2"/>
 <rect x="14" y="14" width="872" height="1438" rx="28" fill="#21143e" stroke="#9064d8" stroke-width="2"/>
 <rect x="26" y="26" width="848" height="1414" rx="22" fill="#281b4b" stroke="#48316f" stroke-width="2"/>
@@ -319,7 +321,7 @@
 <text x="64" y="1353" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">и щелчки никому не мешают. Включил — так и</text>
 <text x="64" y="1387" fill="#e1d2f2" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="400">будет.</text>
 </g>
-<g transform="translate(0,8840)">
+<g transform="translate(0,8942)">
 <rect x="0" y="0" width="900" height="1069" rx="28" fill="#110c2c" stroke="none" stroke-width="2"/>
 <rect x="14" y="14" width="872" height="1041" rx="28" fill="#21143e" stroke="#9064d8" stroke-width="2"/>
 <rect x="26" y="26" width="848" height="1017" rx="22" fill="#281b4b" stroke="#48316f" stroke-width="2"/>

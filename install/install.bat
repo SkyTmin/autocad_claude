@@ -82,6 +82,7 @@ call :get "src/lisp/commands/vo.lsp"             "%HOME_DIR%\Contents\lisp\vo.ls
 call :get "src/lisp/commands/sv.lsp"             "%HOME_DIR%\Contents\lisp\sv.lsp"
 call :get "src/lisp/commands/vid.lsp"            "%HOME_DIR%\Contents\lisp\vid.lsp"
 call :get "src/lisp/commands/rs.lsp"             "%HOME_DIR%\Contents\lisp\rs.lsp"
+call :get "src/lisp/commands/sred.lsp"           "%HOME_DIR%\Contents\lisp\sred.lsp"
 call :get "src/dotnet/GcSurface/GcSurface.cs"    "%HOME_DIR%\Contents\net\GcSurface.cs"
 call :get "src/dotnet/GcSurface/build.bat"       "%HOME_DIR%\Contents\net\build.bat"
 call :get "install/acaddoc.lsp"                  "%HOME_DIR%\acaddoc.lsp"
