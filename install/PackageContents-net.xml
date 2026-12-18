@@ -56,6 +56,12 @@
     <ComponentEntry AppName="GeoClaude-SRED" Version="1.0.0"
                     ModuleName="./Contents/lisp/sred.lsp"
                     AppType=".lsp" LoadOnAutoCADStartup="True" />
+    <ComponentEntry AppName="GeoClaude-LWDEEP" Version="1.0.0"
+                    ModuleName="./Contents/lisp/lwdeep.lsp"
+                    AppType=".lsp" LoadOnAutoCADStartup="True" />
+    <ComponentEntry AppName="GeoClaude-RZ" Version="1.0.0"
+                    ModuleName="./Contents/lisp/randz.lsp"
+                    AppType=".lsp" LoadOnAutoCADStartup="True" />
   </Components>
 
   <Components Description="Модуль .NET (необязательный)">

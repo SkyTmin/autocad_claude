@@ -1,5 +1,7 @@
 ;;; gc-update.lsp -- obnovlenie komand pryamo iz Civil 3D (v10)
 ;;;
+;;; v14: v spisok obnovleniya dobavleny lwdeep.lsp (LWDEEP) i randz.lsp (RZ).
+;;;
 ;;; v13: v spisok obnovleniya dobavlen sred.lsp (srednie otmetki, SRED).
 ;;;
 ;;; v10: proverku modulya VYZOVOM prishlos ubrat. Esli funkcii net,
@@ -82,7 +84,7 @@
 ;; Что обновляем. Список растёт вместе с числом команд.
 (setq *gc-upd-files*
   '("kg.lsp" "ol.lsp" "vo.lsp" "sv.lsp" "vid.lsp" "rs.lsp" "sred.lsp"
-    "gc-update.lsp"))
+    "lwdeep.lsp" "randz.lsp" "gc-update.lsp"))
 
 ;; Файлы модуля .NET. Лежат в соседней папке и обновляются вместе
 ;; с командами: иначе за свежим исходником пришлось бы каждый раз лезть
@@ -734,6 +736,6 @@
 ;; A -> Ф, T -> Е, O -> Щ
 (defun c:псфгещ ( / ) (c:gcauto))
 
-(princ "\n[gc] gc-update.lsp v13 загружен.")
+(princ "\n[gc] gc-update.lsp v14 загружен.")
 (princ "\n     GCU обновить | GCUF перекачать всё | GCV версии | GCLOAD загрузить\n     GCAUTO автозагрузка | GCDIR папка")
 (princ)

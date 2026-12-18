@@ -58,7 +58,7 @@
 <text x="71" y="1074" fill="#251634" font-family="DejaVu Sans Mono,sans-serif" font-size="27" font-weight="700">acaddoc.lsp</text>
 <text x="360" y="1074" fill="#f5eaff" font-family="DejaVu Sans,sans-serif" font-size="26" font-weight="700">Автозагрузка GeoClaude</text>
 <text x="50" y="1133" fill="#f6d8f1" font-family="DejaVu Sans,sans-serif" font-size="23" font-weight="700">Если команды нет: APPLOAD → файл → команда</text>
-<text x="50" y="1166" fill="#cabbec" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400">LWDEEP и RZ загружай вручную</text>
+<text x="50" y="1166" fill="#cabbec" font-family="DejaVu Sans,sans-serif" font-size="22" font-weight="400">Ставит установщик, обновляет GCU</text>
 </g>
 <g transform="translate(0,1197)">
 <rect x="0" y="0" width="900" height="1421" rx="28" fill="#110c2c" stroke="none" stroke-width="2"/>

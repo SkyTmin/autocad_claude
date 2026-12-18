@@ -22,7 +22,8 @@
 ;; Команды. gc-update первым: если остальные окажутся битыми, команда GCU
 ;; всё равно будет под рукой и позволит их перекачать.
 (foreach gc-f '("gc-update.lsp" "kg.lsp" "ol.lsp" "vo.lsp"
-                "sv.lsp" "vid.lsp" "rs.lsp" "sred.lsp")
+                "sv.lsp" "vid.lsp" "rs.lsp" "sred.lsp"
+                "lwdeep.lsp" "randz.lsp")
   (if (findfile (strcat *gc-home* "lisp\\" gc-f))
     (if (vl-catch-all-error-p
           (vl-catch-all-apply 'load (list (strcat *gc-home* "lisp\\" gc-f))))
